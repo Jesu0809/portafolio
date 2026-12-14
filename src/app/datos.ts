@@ -128,6 +128,30 @@ export const PROYECTOS: Proyecto[] = [
     ],
   },
   {
+    nombre: 'Academy ERP · plataforma para colegios',
+    tipo: 'Proyecto de emprendimiento',
+    resumen:
+      'Una sola plataforma para el colegio y las familias. El docente publica una nota y el acudiente la ve al instante en el celular, con aviso. Nació en la clase de emprendimiento como propuesta para el Colegio Privado Victory Key, en Chía.',
+    puntos: [
+      'Tres roles, cada uno ve solo lo suyo: acudiente, docente y coordinación.',
+      'Acudiente: notas por materia con su promedio, horario, observador, comunicados con confirmación y mensajes directos con el docente.',
+      'Docente: registra notas de todo el grupo (también pegándolas desde Excel), anota en el observador y responde mensajes.',
+      'Coordinación: alertas tempranas cuando un estudiante baja de 3,0, indicadores del piloto, trazabilidad de cada acción y el cálculo de precio y punto de equilibrio del negocio.',
+      'Pensado con la Ley 1581 de 2012 (Habeas Data), porque los datos son de menores de edad.',
+    ],
+    tecnologias: ['HTML', 'CSS', 'JavaScript', 'Diseño de producto', 'Modelo de negocio'],
+    fotos: [
+      { src: 'img/colegio-inicio.jpg', texto: 'Inicio del acudiente: promedio, materias en riesgo y lo nuevo' },
+      { src: 'img/colegio-notas.jpg', texto: 'Notas por materia, con la nota nueva marcada' },
+      { src: 'img/colegio-docente.jpg', texto: 'El docente publica las notas del grupo' },
+      { src: 'img/colegio-mensajes.jpg', texto: 'Mensajes entre el acudiente y el docente' },
+      { src: 'img/colegio-panel.jpg', texto: 'Panel de coordinación con las metas del piloto' },
+    ],
+    enlaces: [
+      { texto: 'Probar la demo (cuentas de prueba en la pantalla de entrada)', url: 'demo/colegio.html' },
+    ],
+  },
+  {
     nombre: 'Laboratorio de datos de Bitcoin',
     tipo: 'Datos y machine learning',
     resumen:
@@ -168,7 +192,7 @@ export const OTROS: { nombre: string; texto: string }[] = [
   {
     nombre: 'Proyectos de la carrera',
     texto:
-      'ERP para colegios (clase de emprendimiento): una sola plataforma donde los padres ven las notas apenas se publican y conversan con el colegio, para que estén siempre informados. ScoreHub: API de fútbol en ASP.NET Core que se sincroniza sola con football-data.org, con usuarios, favoritos y predicciones. También un modelo de regresión de scikit-learn servido con Flask y Angular.',
+      'ScoreHub: API de fútbol en ASP.NET Core que se sincroniza sola con football-data.org, con usuarios, favoritos y predicciones. También un modelo de regresión de scikit-learn servido con Flask y Angular.',
   },
 ];
 
