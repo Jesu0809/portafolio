@@ -108,16 +108,24 @@ export const PROYECTOS: Proyecto[] = [
     nombre: 'Corteza · ERP para panadería',
     tipo: 'Proyecto en equipo · Ingeniería de Software II',
     resumen:
-      'Sistema de gestión para la Panadería La Espiga, hecho con Scrum en un equipo de cinco. Yo estuve en el backend. Une inventario de insumos, recetas, producción, compras, ventas en mesa y nómina en una sola aplicación web.',
+      'Sistema de gestión para la Panadería La Espiga, hecho con Scrum en un equipo de cinco. Yo trabajé sobre todo en el frontend, con Angular. Une inventario de insumos, recetas, producción, compras, ventas en mesa y nómina en una sola aplicación web.',
     puntos: [
       'Compras completas: solicitud de cotización, cotización ganadora, orden de compra aprobada contra el presupuesto del proveedor y mercancía que entra sola al inventario.',
       'Ventas en mesa: pedido, cocina, cuenta y factura, con el estado de cada mesa en vivo.',
       'Nómina con las reglas colombianas de 2026: salario proporcional, auxilio de transporte, salud y pensión.',
       'Arquitectura por capas, pruebas unitarias y de comportamiento (BDD en español) e integración continua en GitHub.',
     ],
-    tecnologias: ['C#', '.NET 10', 'EF Core', 'SQL Server', 'Angular', 'xUnit', 'Reqnroll', 'Docker', 'Jira'],
-    fotos: [{ src: 'img/corteza-logo.png', texto: 'Logo de Corteza', fondo: '#F5EDE4' }],
-    enlaces: [{ texto: 'Código del backend', url: 'https://github.com/09Miguel07/corteza-bakery-back' }],
+    tecnologias: ['Angular', 'TypeScript', 'C#', '.NET 10', 'SQL Server', 'xUnit', 'Reqnroll', 'Docker', 'Jira'],
+    fotos: [
+      { src: 'img/corteza-home.jpg', texto: 'Panel del administrador: cada módulo con su estado del día' },
+      { src: 'img/corteza-inventory.jpg', texto: 'Inventario: insumos por acabarse y existencias' },
+      { src: 'img/corteza-sales-tables.jpg', texto: 'Ventas: estado de cada mesa' },
+      { src: 'img/corteza-login.jpg', texto: 'Entrada al sistema' },
+    ],
+    enlaces: [
+      { texto: 'Código del frontend', url: 'https://github.com/09Miguel07/corteza-bakery' },
+      { texto: 'Código del backend', url: 'https://github.com/09Miguel07/corteza-bakery-back' },
+    ],
   },
   {
     nombre: 'Laboratorio de datos de Bitcoin',
@@ -160,7 +168,7 @@ export const OTROS: { nombre: string; texto: string }[] = [
   {
     nombre: 'Proyectos de la carrera',
     texto:
-      'ScoreHub: API de fútbol en ASP.NET Core que se sincroniza sola con football-data.org, con usuarios, favoritos y predicciones. También un modelo de regresión de scikit-learn servido con Flask y Angular.',
+      'ERP para colegios (clase de emprendimiento): una sola plataforma donde los padres ven las notas apenas se publican y conversan con el colegio, para que estén siempre informados. ScoreHub: API de fútbol en ASP.NET Core que se sincroniza sola con football-data.org, con usuarios, favoritos y predicciones. También un modelo de regresión de scikit-learn servido con Flask y Angular.',
   },
 ];
 
