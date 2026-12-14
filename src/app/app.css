@@ -373,3 +373,51 @@ footer p { margin: 0 0 10px; }
   .info { margin-top: 0; }
   .fila { break-inside: avoid; padding: 10px 0; }
 }
+
+/* Caso de estudio: plegado para que la lista de proyectos siga siendo corta. */
+.caso {
+  margin: 18px 0 4px;
+  border-top: 1px solid var(--linea);
+  border-bottom: 1px solid var(--linea);
+}
+.caso summary {
+  cursor: pointer;
+  padding: 12px 0;
+  font-weight: 600;
+  color: var(--acento);
+  list-style: none;
+}
+.caso summary::-webkit-details-marker { display: none; }
+.caso summary::before { content: '+'; display: inline-block; width: 1.2em; }
+.caso[open] summary::before { content: '−'; }
+.caso h4 {
+  margin: 18px 0 6px;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--suave);
+}
+.caso p, .caso li { line-height: 1.6; }
+.caso ol { padding-left: 1.2em; margin: 0; }
+.caso li + li { margin-top: 6px; }
+.cifras {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 10px;
+  margin: 16px 0 4px;
+}
+.cifras div { border: 1px solid var(--linea); border-radius: 8px; padding: 12px; }
+.cifras dt { font-size: 1.45rem; font-weight: 700; line-height: 1.1; }
+.cifras dd { margin: 4px 0 0; font-size: 0.85rem; color: var(--suave); line-height: 1.35; }
+.caso[open] { padding-bottom: 16px; }
+.video { margin: 18px 0 0; }
+.video video {
+  display: block;
+  width: 100%;
+  max-width: 300px;
+  aspect-ratio: 9 / 16;
+  border-radius: 14px;
+  background: #04050b;
+}
+.video figcaption { margin-top: 8px; font-size: 0.85rem; color: var(--suave); }
+@media print { .caso:not([open]) > :not(summary) { display: block; } .video { display: none; } }

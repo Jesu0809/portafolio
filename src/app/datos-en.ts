@@ -48,6 +48,7 @@ export const PROYECTOS: Proyecto[] = [
       'Reports you can download in Excel and PDF.',
       'More than 440 automated tests; opens in under a second.',
     ],
+    caso: { reto: "Tracking household spending by hand did not work: expenses were forgotten and we never knew how far we were from our home savings goal.", cifras: [{"valor": "450", "texto": "automated tests before every release"}, {"valor": "≤ 5 min", "texto": "from commit to production, hands-off"}, {"valor": "0.6 s", "texto": "to open on a phone"}, {"valor": "109", "texto": "commits"}], como: ["PostgreSQL with EF Core and an ASP.NET Core 10 API. The interface is Blazor WebAssembly and installs on the iPhone like an app.", "An iOS shortcut sends the bank SMS text; the API extracts amount and merchant, and learns which category each merchant belongs to.", "Continuous integration and delivery: every change passes 280 API tests and 170 UI tests; if the new version fails to start, the server rolls back on its own.", "Public status page, nightly backups and a data policy with mandatory consent (Colombian Law 1581 of 2012)."], aprendi: "A product is not done when it works on my computer: it has to be deployed, monitored, and protect its users' data." },
     tecnologias: ['C#', 'ASP.NET Core 10', 'Blazor WebAssembly', 'PostgreSQL', 'EF Core', 'xUnit', 'Docker'],
     fotos: [
       { src: 'img/mb-dia.jpg', texto: 'Day to day: balance and expenses that came in from the bank', celular: true },
@@ -66,6 +67,7 @@ export const PROYECTOS: Proyecto[] = [
       'Model analysis with PCA and t-SNE, documented with the CRISP-ML methodology.',
       'Website in Angular and Flask to play it and review the training metrics.',
     ],
+    caso: { reto: "Make the enemy of a horror game stop following a script the player can learn, and learn to hunt on its own instead.", cifras: [{"valor": "19", "texto": "model versions trained and compared"}, {"valor": "98–100 %", "texto": "catch rate in the final evaluation"}, {"valor": "73–89 %", "texto": "what a random hunter achieves"}, {"valor": "400", "texto": "simulated nights per level in every test"}], como: ["I framed the problem as a Markov decision process: 43 observations (noises, traces, time), masked actions, and rewards for catching or letting the player escape.", "Trained with PPO (Unity ML-Agents) on 32 copies of the map at once, 1 to 5 million steps per version.", "Every version was measured against simulated players at three levels, with 95 % Wilson confidence intervals.", "Playtests revealed exploits, like camping at a crossing; I measured them in the simulator and closed them by tuning the reward."], aprendi: "A high metric is not enough: you have to watch how the model plays, because it can win by cheating." },
     tecnologias: ['Unity 6', 'C#', 'ML-Agents', 'PPO', 'Python', 'Angular', 'Flask'],
     fotos: [
       { src: 'img/ns-menu.jpg', texto: 'Main menu' },
@@ -91,6 +93,7 @@ export const PROYECTOS: Proyecto[] = [
       'Payroll with Colombia’s 2026 rules: prorated salary, transport allowance, health and pension.',
       'Layered architecture, unit and behavior tests (BDD in Spanish) and continuous integration on GitHub.',
     ],
+    caso: { reto: "Bring together in one app the processes a bakery usually runs separately: supplies, recipes, purchasing, sales and payroll.", cifras: [], como: ["We worked in Scrum sprints with Jira, in a team of five.", "My part was mostly the Angular frontend: screens, forms and their connection to the .NET 10 API.", "Unit tests and behavior tests written in Spanish (BDD with Reqnroll) and continuous integration on GitHub."], aprendi: "Working on other people's code: agreeing on API contracts and reviewing changes before merging them." },
     tecnologias: ['Angular', 'TypeScript', 'C#', '.NET 10', 'SQL Server', 'xUnit', 'Reqnroll', 'Docker', 'Jira'],
     fotos: [
       { src: 'img/corteza-home.jpg', texto: 'Admin dashboard: each module with its status for the day' },
@@ -115,6 +118,7 @@ export const PROYECTOS: Proyecto[] = [
       'School office: early alerts when a student drops below 3.0, pilot metrics, an audit trail of every action, and the pricing and break-even model of the business.',
       'Designed around Colombia’s data protection law (Ley 1581 of 2012), because the data belongs to minors.',
     ],
+    caso: { reto: "Keep families from finding out about grades at the end of the term, when it is too late, or through scattered messages.", cifras: [{"valor": "3", "texto": "roles with different permissions"}, {"valor": "< 3.0", "texto": "grade that triggers an early alert"}], como: ["I designed the flows for the three roles: what each one sees and can do.", "I built a working prototype in HTML, CSS and JavaScript to test the idea with users.", "I built the pilot's business model: price per student and break-even point."], aprendi: "An idea is validated with users and numbers, not only with software." },
     tecnologias: ['HTML', 'CSS', 'JavaScript', 'Product design', 'Business model'],
     fotos: [
       { src: 'img/colegio-inicio.jpg', texto: 'Parent home: average, subjects at risk and what is new' },
@@ -135,6 +139,7 @@ export const PROYECTOS: Proyecto[] = [
       'Walk-forward validation and a final exam that is looked at only once, so the results are not fooling anyone.',
       'Simulator with play money, Telegram alerts and automatic weekly reports.',
     ],
+    caso: { reto: "Find out whether public data can anticipate the Bitcoin market, without fooling myself with results that only work on the past.", cifras: [{"valor": "60,887", "texto": "hours of prices analyzed since 2020"}, {"valor": "84.5 %", "texto": "volatility accuracy on a year the model never saw"}, {"valor": "52 %", "texto": "on direction: close to chance, and reported as such"}, {"valor": "1 in 10", "texto": "hours in which the model dares to call it"}], como: ["A collector stores the price every minute in TimescaleDB (over 3 GB) and Grafana shows it live.", "I tried logistic regression and tree models with walk-forward validation; the last year was kept as a final exam and looked at only once.", "The direction model scored 52 % (AUC 0.54; p = 0.07). It does not beat chance, so it is not used to trade.", "The volatility model does work: it only speaks when the signal is strong (9.6 % of hours) and is then right 84.5 % of the time."], aprendi: "Saying \"this does not work\" with evidence is worth as much as a good result." },
     tecnologias: ['Python', 'scikit-learn', 'TimescaleDB', 'Grafana', 'FastAPI', 'Three.js', 'Jupyter'],
     fotos: [
       { src: 'img/laboratorio.jpg', texto: 'Model dashboard and the 3D office' },
@@ -151,6 +156,8 @@ export const PROYECTOS: Proyecto[] = [
       'Speech recognition, synthetic voice and pronunciation scoring with open models.',
       'A local language model acts as the conversation partner.',
     ],
+    caso: { reto: "Practice spoken English every day without paying for classes or sending my voice to outside services.", cifras: [{"valor": "100 %", "texto": "local: no conversation leaves the server"}, {"valor": "5", "texto": "open models working together"}, {"valor": "107", "texto": "review cards created"}], como: ["Whisper turns speech into text live, and wav2vec2 scores how each sound was pronounced.", "A language model running on Ollama plays Maya, the tutor, and Kokoro gives her a voice.", "When the call ends, the AI writes a report with the phrases to improve and saves them as spaced-repetition cards."], aprendi: "Several small, well-coordinated models feel like a single product." },
+    video: {"src": "video/llamada-maya.mp4", "poster": "video/llamada-maya.jpg", "texto": "Simulated interview-practice call with Maya, made with the app's own voices and AI."},
     tecnologias: ['Python', 'Whisper', 'Kokoro TTS', 'wav2vec2', 'MarianMT', 'Ollama'],
     fotos: [{ src: 'img/speak.jpg', texto: 'Daily routine with Maya, the tutor' }],
     enlaces: [],
@@ -193,4 +200,8 @@ export const UI = {
   anterior: 'Previous photo',
   siguiente: 'Next photo',
   cerrar: 'Close',
+  verCaso: 'Case study: how I built it and the results',
+  reto: 'The challenge',
+  como: 'How I built it',
+  aprendi: 'What I learned',
 };

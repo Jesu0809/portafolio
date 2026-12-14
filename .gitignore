@@ -43,3 +43,9 @@ __screenshots__/
 .DS_Store
 Thumbs.db
 /dist-pages
+herramientas/video-maya/*.wav
+herramientas/video-maya/*.png
+herramientas/video-maya/*.mp4
+herramientas/video-maya/*.jpg
+herramientas/video-maya/lista.txt
+herramientas/video-maya/pantalla-lista.html

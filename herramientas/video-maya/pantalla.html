@@ -1,0 +1,48 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+:root{--bg:#04050b;--t:#f5f7ff;--t2:rgba(235,240,255,.68);--t3:rgba(235,240,255,.42);--gl:rgba(255,255,255,.085);--st:rgba(255,255,255,.14);--good:#30d158;--ok:#ffcc00;--bad:#ff6b6b;--pur:#bf5af2;--blue:#0a84ff}
+*{box-sizing:border-box;margin:0}
+body{width:720px;height:1280px;background:radial-gradient(900px 600px at 50% -10%,#2a1846 0,transparent 60%),radial-gradient(700px 500px at 100% 100%,#0b2a4a 0,transparent 60%),var(--bg);color:var(--t);font:28px/1.35 -apple-system,"Segoe UI",Roboto,system-ui,sans-serif;padding:56px 44px;display:flex;flex-direction:column;overflow:hidden}
+.top{display:flex;align-items:center;gap:22px}
+.av{width:104px;height:104px;border-radius:50%;background:linear-gradient(135deg,#bf5af2,#0a84ff);display:grid;place-items:center;font-size:48px;font-weight:700;position:relative}
+.av.on::after{content:"";position:absolute;inset:-10px;border-radius:50%;border:4px solid rgba(191,90,242,.55)}
+.n{font-size:36px;font-weight:700}.s{color:var(--t2);font-size:23px}
+.tag{margin-left:auto;font-size:19px;color:var(--t3);border:1px solid var(--st);padding:6px 14px;border-radius:99px}
+.chat{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:18px;margin:30px 0 22px;overflow:hidden}
+.b{max-width:86%;padding:20px 24px;border-radius:28px;background:var(--gl);border:1px solid var(--st)}
+.b.m{align-self:flex-start;border-bottom-left-radius:8px}
+.b.j{align-self:flex-end;background:rgba(10,132,255,.22);border-color:rgba(10,132,255,.45);border-bottom-right-radius:8px}
+.b.old{opacity:.5}
+.w{display:inline-block;margin-right:7px;border-bottom:4px solid var(--good)}
+.w.ok{border-color:var(--ok)}.w.bad{border-color:var(--bad)}
+.meta{font-size:19px;color:var(--t2);margin-top:10px}
+.bar{display:flex;align-items:center;justify-content:center;gap:7px;height:64px}
+.bar i{width:9px;border-radius:9px;background:var(--pur)}
+.bar.j i{background:var(--blue)}
+.foot{display:flex;justify-content:space-between;align-items:center;color:var(--t3);font-size:20px;margin-top:16px}
+.colg{width:84px;height:84px;border-radius:50%;background:#ff3b30;display:grid;place-items:center}
+.rep{background:var(--gl);border:1px solid var(--st);border-radius:28px;padding:28px}
+.rep h2{font-size:34px;margin-bottom:6px}.rep h3{font-size:22px;color:var(--t2);margin:22px 0 10px;text-transform:uppercase;letter-spacing:.06em}
+.rep .x{text-decoration:line-through;color:var(--bad)}.rep .v{color:var(--good)}
+.kpis{display:flex;gap:14px;margin-top:16px}.k{flex:1;background:rgba(255,255,255,.06);border-radius:20px;padding:16px;text-align:center}.k b{display:block;font-size:44px}
+.sim{position:absolute;left:0;right:0;bottom:18px;text-align:center;font-size:17px;color:var(--t3)}
+</style></head><body><div id="r"></div><div class="sim">Simulación hecha con las voces e IA locales de JDN Speak · tutora Maya</div>
+<script>
+const g=GUION,st=new URLSearchParams(location.search),k=+st.get('k'),rep=st.get('rep');
+const mm=s=>`0:${String(Math.floor(s)).padStart(2,'0')}`;
+let t=0;for(let i=0;i<k;i++)t+=g[i].dur+.4;
+function words(s){return s.words.map(([w,p])=>`<span class="w ${p<.7?'bad':p<.85?'ok':''}">${w}</span>`).join('')}
+function bars(who){let h='';for(let i=0;i<26;i++){const v=18+Math.abs(Math.sin(i*1.7+k*3))*44;h+=`<i style="height:${v}px"></i>`}return `<div class="bar ${who=='jesus'?'j':''}">${h}</div>`}
+let html=`<div class="top"><div class="av ${!rep&&g[k].who=='maya'?'on':''}">M</div><div><div class="n">Maya</div><div class="s">${rep?'Llamada terminada':'Práctica de entrevista · '+mm(t)}</div></div><span class="tag">IA local</span></div>`;
+if(rep){html+=`<div class="chat"><div class="rep"><h2>Informe de la llamada</h2><div class="s">Lo arma la IA al colgar</div>
+<div class="kpis"><div class="k"><b>0:${Math.round(t)}</b>duración</div><div class="k"><b>3</b>respuestas</div><div class="k"><b>${Math.round(g.filter(s=>s.words).map(s=>s.words.reduce((a,[,p])=>a+p,0)/s.words.length).reduce((a,b)=>a+b)/3*100)}%</b>se entendió</div></div>
+<h3>Para mejorar</h3>
+<p><span class="x">I work four years like trainer</span><br><span class="v">I worked for four years as a trainer</span></p><br>
+<p><span class="x">explain difficult things easy</span><br><span class="v">explain difficult things simply</span></p>
+<h3>Lo que hiciste bien</h3><p>Respondiste con ejemplos de tu trabajo real y frases completas.</p>
+<h3>Repaso</h3><p>2 frases nuevas guardadas en tus tarjetas.</p></div></div>`}
+else{html+='<div class="chat">';for(let i=Math.max(0,k-3);i<=k;i++){const s=g[i];const old=i<k?'old':'';
+ if(s.who=='maya')html+=`<div class="b m ${old}">${s.text}</div>`;
+ else{const av=s.words.reduce((a,[,p])=>a+p,0)/s.words.length;html+=`<div class="b j ${old}">${words(s)}<div class="meta">Te entendió · ${Math.round(av*100)} %</div></div>`}}
+ html+='</div>'+bars(g[k].who)+`<div class="foot"><span>${g[k].who=='maya'?'Maya está hablando…':'Te está escuchando…'}</span><span class="colg"><svg width="40" height="40" viewBox="0 0 24 24" fill="#fff"><path d="M12 9c-1.6 0-3.15.25-4.6.72v3.1c0 .39-.23.74-.56.9-.98.49-1.87 1.12-2.66 1.85-.18.18-.43.28-.7.28-.28 0-.53-.11-.71-.29L.29 13.08a.956.956 0 0 1 0-1.36C3.34 8.78 7.46 7 12 7s8.66 1.78 11.71 4.72c.18.18.29.44.29.71 0 .28-.11.53-.29.71l-2.48 2.48c-.18.18-.43.29-.71.29-.27 0-.52-.1-.7-.28a11.27 11.27 0 0 0-2.67-1.85.996.996 0 0 1-.56-.9v-3.1C15.15 9.25 13.6 9 12 9z"/></svg></span><span>Subrayado: claridad de cada palabra</span></div>`}
+document.getElementById('r').innerHTML=html;
+</script></body></html>

@@ -91,6 +91,34 @@
                 <li>{{ x }}</li>
               }
             </ul>
+            @if (p.video) {
+              <figure class="video">
+                <video [src]="p.video.src" [poster]="p.video.poster" controls playsinline preload="none"></video>
+                <figcaption>{{ p.video.texto }}</figcaption>
+              </figure>
+            }
+            @if (p.caso; as c) {
+              <details class="caso">
+                <summary>{{ ui.verCaso }}</summary>
+                <h4>{{ ui.reto }}</h4>
+                <p>{{ c.reto }}</p>
+                @if (c.cifras.length) {
+                  <dl class="cifras">
+                    @for (k of c.cifras; track k.texto) {
+                      <div><dt>{{ k.valor }}</dt><dd>{{ k.texto }}</dd></div>
+                    }
+                  </dl>
+                }
+                <h4>{{ ui.como }}</h4>
+                <ol>
+                  @for (x of c.como; track $index) {
+                    <li>{{ x }}</li>
+                  }
+                </ol>
+                <h4>{{ ui.aprendi }}</h4>
+                <p>{{ c.aprendi }}</p>
+              </details>
+            }
             <p class="tecnologias">{{ p.tecnologias.join(' · ') }}</p>
             @if (p.enlaces.length) {
               <p class="enlaces">

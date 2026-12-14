@@ -1,0 +1,175 @@
+[
+ {
+  "who": "maya",
+  "text": "Hi Jesús! Ready for your interview practice? Tell me a little about your last job.",
+  "dur": 4.61
+ },
+ {
+  "who": "jesus",
+  "text": "I work four years like trainer in a call center.",
+  "words": [
+   [
+    "I",
+    0.98
+   ],
+   [
+    "work",
+    0.71
+   ],
+   [
+    "four",
+    0.95
+   ],
+   [
+    "years",
+    0.93
+   ],
+   [
+    "like",
+    0.62
+   ],
+   [
+    "trainer",
+    0.88
+   ],
+   [
+    "in",
+    0.97
+   ],
+   [
+    "a",
+    0.96
+   ],
+   [
+    "call",
+    0.94
+   ],
+   [
+    "center.",
+    0.9
+   ]
+  ],
+  "dur": 2.43
+ },
+ {
+  "who": "maya",
+  "text": "Four years as a trainer? That's great experience! What did you enjoy most about it?",
+  "dur": 4.63
+ },
+ {
+  "who": "jesus",
+  "text": "I like when the new agents learn fast and they feel confident.",
+  "words": [
+   [
+    "I",
+    0.99
+   ],
+   [
+    "like",
+    0.93
+   ],
+   [
+    "when",
+    0.9
+   ],
+   [
+    "the",
+    0.96
+   ],
+   [
+    "new",
+    0.95
+   ],
+   [
+    "agents",
+    0.81
+   ],
+   [
+    "learn",
+    0.92
+   ],
+   [
+    "fast",
+    0.94
+   ],
+   [
+    "and",
+    0.97
+   ],
+   [
+    "they",
+    0.9
+   ],
+   [
+    "feel",
+    0.89
+   ],
+   [
+    "confident.",
+    0.77
+   ]
+  ],
+  "dur": 3.43
+ },
+ {
+  "who": "maya",
+  "text": "I love that answer. Interviewers love it too. One more: why should we hire you?",
+  "dur": 4.46
+ },
+ {
+  "who": "jesus",
+  "text": "Because I am patient and I can explain difficult things easy.",
+  "words": [
+   [
+    "Because",
+    0.91
+   ],
+   [
+    "I",
+    0.98
+   ],
+   [
+    "am",
+    0.95
+   ],
+   [
+    "patient",
+    0.84
+   ],
+   [
+    "and",
+    0.97
+   ],
+   [
+    "I",
+    0.98
+   ],
+   [
+    "can",
+    0.95
+   ],
+   [
+    "explain",
+    0.86
+   ],
+   [
+    "difficult",
+    0.79
+   ],
+   [
+    "things",
+    0.92
+   ],
+   [
+    "easy.",
+    0.66
+   ]
+  ],
+  "dur": 3.61
+ },
+ {
+  "who": "maya",
+  "text": "Great! Small tip: say, explain difficult things simply. Want to try it again?",
+  "dur": 4.63
+ }
+]
