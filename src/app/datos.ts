@@ -6,6 +6,8 @@ export interface Foto {
   texto: string;
   /** Capturas de celular: se muestran angostas para que no se estiren. */
   celular?: boolean;
+  /** Logo en vez de captura: se muestra completo sobre su color de fondo. */
+  fondo?: string;
 }
 
 export interface Enlace {
@@ -93,14 +95,29 @@ export const PROYECTOS: Proyecto[] = [
     tecnologias: ['Unity 6', 'C#', 'ML-Agents', 'PPO', 'Python', 'Angular', 'Flask'],
     fotos: [
       { src: 'img/ns-menu.jpg', texto: 'Menú principal' },
-      { src: 'img/ns-hall.jpg', texto: 'Dentro del juego' },
+      { src: 'img/ns-pockets.jpg', texto: 'Pockets, el payaso que aprendió a cazarte' },
+      { src: 'img/ns-intro-sign.jpg', texto: 'La llegada al circo' },
       { src: 'img/ns-replay.jpg', texto: 'Repetición: cómo te cazó y qué decidió su red neuronal' },
-      { src: 'img/ns-tsne.jpg', texto: 'Análisis t-SNE de las decisiones del modelo' },
     ],
     enlaces: [
-      { texto: 'Jugar en el navegador', url: 'juego/' },
+      { texto: 'Jugar en el navegador (versión ligera)', url: 'juego/' },
       { texto: 'Informe final (PDF)', url: 'files/night-shift-informe.pdf' },
     ],
+  },
+  {
+    nombre: 'Corteza · ERP para panadería',
+    tipo: 'Proyecto en equipo · Ingeniería de Software II',
+    resumen:
+      'Sistema de gestión para la Panadería La Espiga, hecho con Scrum en un equipo de cinco. Yo estuve en el backend. Une inventario de insumos, recetas, producción, compras, ventas en mesa y nómina en una sola aplicación web.',
+    puntos: [
+      'Compras completas: solicitud de cotización, cotización ganadora, orden de compra aprobada contra el presupuesto del proveedor y mercancía que entra sola al inventario.',
+      'Ventas en mesa: pedido, cocina, cuenta y factura, con el estado de cada mesa en vivo.',
+      'Nómina con las reglas colombianas de 2026: salario proporcional, auxilio de transporte, salud y pensión.',
+      'Arquitectura por capas, pruebas unitarias y de comportamiento (BDD en español) e integración continua en GitHub.',
+    ],
+    tecnologias: ['C#', '.NET 10', 'EF Core', 'SQL Server', 'Angular', 'xUnit', 'Reqnroll', 'Docker', 'Jira'],
+    fotos: [{ src: 'img/corteza-logo.png', texto: 'Logo de Corteza', fondo: '#F5EDE4' }],
+    enlaces: [{ texto: 'Código del backend', url: 'https://github.com/09Miguel07/corteza-bakery-back' }],
   },
   {
     nombre: 'Laboratorio de datos de Bitcoin',
@@ -143,7 +160,7 @@ export const OTROS: { nombre: string; texto: string }[] = [
   {
     nombre: 'Proyectos de la carrera',
     texto:
-      'API con ASP.NET Core 8, EF Core y SQL Server; un modelo de regresión de scikit-learn servido con Flask y Angular.',
+      'ScoreHub: API de fútbol en ASP.NET Core que se sincroniza sola con football-data.org, con usuarios, favoritos y predicciones. También un modelo de regresión de scikit-learn servido con Flask y Angular.',
   },
 ];
 

@@ -66,7 +66,8 @@
             @for (f of p.fotos; track f.src; let i = $index) {
               <button type="button" class="foto" [class.principal]="i === 0" (click)="abrir(p.fotos, i)"
                       [attr.aria-label]="'Ver foto: ' + f.texto">
-                <img [src]="f.src" [alt]="f.texto" loading="lazy" decoding="async">
+                <img [src]="f.src" [alt]="f.texto" loading="lazy" decoding="async"
+                     [class.logo]="!!f.fondo" [style.background]="f.fondo ?? null">
               </button>
             }
           </div>

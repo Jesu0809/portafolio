@@ -231,6 +231,7 @@ h3 {
   transition: transform 0.4s ease;
 }
 .foto:hover img { transform: scale(1.025); }
+.foto img.logo { object-fit: contain; object-position: center; padding: 8% 0; }
 .fotos:not(.celular) .principal { grid-column: 1 / -1; }
 
 /* Capturas de celular: tres pantallas lado a lado, sin recortar. */
