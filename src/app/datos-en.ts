@@ -54,7 +54,7 @@ export const PROYECTOS: Proyecto[] = [
       { src: 'img/mb-hogar.jpg', texto: 'Home: the couple’s savings goals', celular: true },
       { src: 'img/mb-reportes.jpg', texto: 'Reports by category', celular: true },
     ],
-    enlaces: [{ texto: 'Open the app', url: '/' }],
+    enlaces: [{ texto: 'Open the app', url: 'https://homelab.tail7257ae.ts.net/' }, { texto: 'Live status', url: 'https://homelab.tail7257ae.ts.net/estado/' }],
   },
   {
     nombre: 'Night Shift',
@@ -74,9 +74,9 @@ export const PROYECTOS: Proyecto[] = [
       { src: 'img/ns-replay.jpg', texto: 'Replay: how it caught you and what its neural network decided' },
     ],
     enlaces: [
-      { texto: 'Play in the browser', url: 'juego/' },
-      { texto: 'Download for Windows (530 MB)', url: 'descargas/NightShift-Windows.zip' },
-      { texto: 'Download for Mac (540 MB; first time: right-click › Open)', url: 'descargas/NightShift-Mac.zip' },
+      { texto: 'Play in the browser', url: 'https://homelab.tail7257ae.ts.net/portafolio/juego/' },
+      { texto: 'Download for Windows (530 MB)', url: 'https://homelab.tail7257ae.ts.net/portafolio/descargas/NightShift-Windows.zip' },
+      { texto: 'Download for Mac (540 MB; first time: right-click › Open)', url: 'https://homelab.tail7257ae.ts.net/portafolio/descargas/NightShift-Mac.zip' },
       { texto: 'Final report (PDF, Spanish)', url: 'files/night-shift-informe.pdf' },
     ],
   },
