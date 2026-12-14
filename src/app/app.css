@@ -97,9 +97,26 @@ h1 a { color: inherit; text-decoration: none; }
 .indice a:hover, .indice a.activo { color: var(--tinta); }
 .indice a:hover .raya, .indice a.activo .raya { width: 64px; }
 
+.whatsapp {
+  align-self: flex-start;
+  width: fit-content;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 32px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: var(--tinta);
+  color: var(--fondo, #fff);
+  text-decoration: none;
+  font-weight: 500;
+  transition: background .15s;
+}
+.whatsapp:hover, .whatsapp:focus-visible { background: #128c4a; }
+.solo-impreso { display: none; }
 .contacto {
   list-style: none;
-  margin: 32px 0 0;
+  margin: 20px 0 0;
   padding: 0;
   display: flex;
   flex-wrap: wrap;
@@ -347,7 +364,8 @@ footer p { margin: 0 0 10px; }
 @media print {
   .pagina { display: block; padding: 0; max-width: none; }
   .lateral { position: static; height: auto; padding: 0 0 12px; }
-  .indice, .fotos, .enlaces, .contacto button, .titulo-movil, .idioma { display: none !important; }
+  .indice, .fotos, .enlaces, .contacto button, .titulo-movil, .idioma, .whatsapp { display: none !important; }
+  .solo-impreso { display: list-item; }
   main { padding: 0; }
   section { margin-bottom: 18px; }
   .proyecto { padding: 0 0 14px; break-inside: avoid; }

@@ -8,6 +8,11 @@ export const PERSONA = {
   frase: 'I teach teams to do their work well, and I build the software that makes it easier.',
   correo: 'jesusnuncira15@gmail.com',
   ubicacion: 'Colombia',
+  linkedin: 'https://www.linkedin.com/in/jesus-nuncira-074304266',
+  telefono: '+57 318 601 4188',
+  // wa.me abre WhatsApp (app o web) en el chat de Jesús con el mensaje ya escrito.
+  whatsapp: 'https://wa.me/573186014188?text=' + encodeURIComponent("Hi Jesús, I saw your portfolio and I'd like to talk to you about an opportunity."),
+  textoWhatsapp: 'Message me on WhatsApp',
 };
 
 export const SOBRE_MI: string[] = [
