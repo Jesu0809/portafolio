@@ -1,12 +1,15 @@
-# Portafolio de Jesús Nuncira
+# Portafolio · Jesús Nuncira
 
-Sitio personal hecho en Angular 22. Publicado en
-https://homelab.tail7257ae.ts.net/portafolio/ desde el servidor de la casa
-(el nginx de MoneyBack lo sirve en `/portafolio/`).
+Sitio personal en Angular 22 (signals, sin librerías de UI), en inglés y español con un botón.
 
-- Los textos están en `src/app/datos.ts`: para cambiar un proyecto o un cargo
-  no hace falta tocar el HTML.
-- Las fotos van en `public/img/`.
-- `./publicar.sh` compila y publica. La carpeta `juego/` del servidor (Night
-  Shift en WebGL, ~90 MB) no está en este repositorio y el script no la toca.
-- "Descargar CV en PDF" usa la impresión del navegador con estilos propios.
+**En vivo:** https://jesu0809.github.io/ · copia en mi servidor: https://homelab.tail7257ae.ts.net/portafolio/
+
+- Contenido separado del diseño: `src/app/datos.ts` (español) y `src/app/datos-en.ts` (inglés) con la misma forma.
+- El CV en PDF es la misma página impresa (`@media print`), así nunca quedan desactualizados por separado.
+- `publicar.sh` compila dos versiones: una para el servidor (`/portafolio/`) y otra para GitHub Pages (`/`).
+
+```bash
+npm install
+npx ng serve      # http://localhost:4200
+./publicar.sh     # compila y publica en el servidor y en GitHub Pages
+```
