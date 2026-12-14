@@ -23,11 +23,9 @@ if [ -d "$PAGES/.git" ] && { ssh -o BatchMode=yes -T git@github.com 2>&1 || true
   touch "$PAGES/.nojekyll"
   cd "$PAGES"
   git add -A
-  if git diff --cached --quiet; then echo "GitHub Pages ya estaba al día."
-  else
-    git -c user.name="Jesus Nuncira" -c user.email="Jesu0809@users.noreply.github.com" commit -q -m "Portafolio $(date '+%F %H:%M')"
-    git push -q origin main && echo "Publicado en https://jesu0809.github.io/ (tarda 1-2 minutos en verse)."
-  fi
+  git diff --cached --quiet || git -c user.name="Jesus Nuncira" -c user.email="Jesu0809@users.noreply.github.com" commit -q -m "Portafolio $(date '+%F %H:%M')"
+  # Se empuja siempre: si una vez falló (p. ej. el repo aún no existía), el commit quedó aquí sin subir.
+  git push -q origin main && echo "Publicado en https://jesu0809.github.io/ (tarda 1-2 minutos en verse)."
 else
   echo "(GitHub Pages: todavía sin conectar; ver ~/bin/conectar-github.sh)"
 fi
