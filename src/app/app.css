@@ -44,6 +44,23 @@ h1 {
 }
 h1 a { color: inherit; text-decoration: none; }
 
+/* Cambio de idioma: discreto, arriba del nombre, como una etiqueta. */
+.idioma {
+  display: inline-block;
+  margin: 0 0 22px;
+  padding: 5px 12px;
+  border: 1px solid var(--linea, rgba(0, 0, 0, 0.18));
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.idioma:hover { border-color: var(--acento); color: var(--acento); }
+
 .rol {
   margin: 14px 0 0;
   font-size: 1.1rem;
@@ -330,7 +347,7 @@ footer p { margin: 0 0 10px; }
 @media print {
   .pagina { display: block; padding: 0; max-width: none; }
   .lateral { position: static; height: auto; padding: 0 0 12px; }
-  .indice, .fotos, .enlaces, .contacto button, .titulo-movil, .en { display: none !important; }
+  .indice, .fotos, .enlaces, .contacto button, .titulo-movil, .idioma { display: none !important; }
   main { padding: 0; }
   section { margin-bottom: 18px; }
   .proyecto { padding: 0 0 14px; break-inside: avoid; }

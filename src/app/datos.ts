@@ -204,3 +204,20 @@ export const HABILIDADES: { grupo: string; items: string }[] = [
   { grupo: 'Herramientas', items: 'Git, Docker, Linux, Postman, Jira, Excel' },
   { grupo: 'Idiomas', items: 'Español nativo · Inglés básico, en práctica diaria' },
 ];
+
+/** Textos fijos de la página (menú, botones), separados del contenido. */
+export const UI = {
+  secciones: { 'sobre-mi': 'Sobre mí', experiencia: 'Experiencia', proyectos: 'Proyectos', habilidades: 'Habilidades' } as Record<string, string>,
+  cv: 'Descargar CV en PDF',
+  cambiar: 'English',
+  cambiarAria: 'Switch the page to English',
+  enCurso: 'En curso',
+  carrera: 'Ingeniería de Sistemas',
+  universidad: 'Universidad de Cundinamarca',
+  carreraTexto: '7.º semestre. Proyecto final de Machine Learning: Night Shift.',
+  pie: 'Hecho con Angular y publicado desde mi propio servidor.',
+  verFoto: 'Ver foto: ',
+  anterior: 'Foto anterior',
+  siguiente: 'Foto siguiente',
+  cerrar: 'Cerrar',
+};

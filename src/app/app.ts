@@ -1,5 +1,20 @@
-import { Component, DestroyRef, ElementRef, HostListener, afterNextRender, inject, signal } from '@angular/core';
-import { EXPERIENCIA, Foto, HABILIDADES, OTROS, PERSONA, PROYECTOS, SOBRE_MI } from './datos';
+import { Component, DestroyRef, ElementRef, HostListener, afterNextRender, computed, effect, inject, signal } from '@angular/core';
+import * as es from './datos';
+import * as en from './datos-en';
+import { Foto } from './datos';
+
+type Idioma = 'en' | 'es';
+
+/** Inglés por defecto (también es para empleos remotos); ?lang=es o la elección guardada lo cambian. */
+function idiomaInicial(): Idioma {
+  const url = new URLSearchParams(location.search).get('lang');
+  if (url === 'es' || url === 'en') return url;
+  try {
+    return localStorage.getItem('idioma') === 'es' ? 'es' : 'en';
+  } catch {
+    return 'en';
+  }
+}
 
 @Component({
   selector: 'app-root',
@@ -7,19 +22,11 @@ import { EXPERIENCIA, Foto, HABILIDADES, OTROS, PERSONA, PROYECTOS, SOBRE_MI } f
   styleUrl: './app.css',
 })
 export class App {
-  protected readonly persona = PERSONA;
-  protected readonly sobreMi = SOBRE_MI;
-  protected readonly experiencia = EXPERIENCIA;
-  protected readonly proyectos = PROYECTOS;
-  protected readonly otros = OTROS;
-  protected readonly habilidades = HABILIDADES;
+  protected readonly idioma = signal<Idioma>(idiomaInicial());
+  /** Todo el contenido en el idioma elegido: los dos archivos tienen la misma forma. */
+  protected readonly d = computed(() => (this.idioma() === 'es' ? es : en));
 
-  protected readonly secciones = [
-    { id: 'sobre-mi', texto: 'Sobre mí' },
-    { id: 'experiencia', texto: 'Experiencia' },
-    { id: 'proyectos', texto: 'Proyectos' },
-    { id: 'habilidades', texto: 'Habilidades' },
-  ];
+  protected readonly secciones = ['sobre-mi', 'experiencia', 'proyectos', 'habilidades'];
 
   protected readonly activa = signal('sobre-mi');
 
@@ -30,6 +37,16 @@ export class App {
 
   constructor() {
     const destroyRef = inject(DestroyRef);
+
+    effect(() => {
+      const i = this.idioma();
+      document.documentElement.lang = i;
+      try {
+        localStorage.setItem('idioma', i);
+      } catch {
+        // Sin almacenamiento (modo privado): el idioma dura solo esta visita.
+      }
+    });
 
     // El menú marca la sección que se está leyendo. Se observa una franja en
     // la parte alta de la pantalla: la sección que cruza esa franja es la activa.
@@ -42,12 +59,16 @@ export class App {
         },
         { rootMargin: '-30% 0px -60% 0px' },
       );
-      for (const s of this.secciones) {
-        const el = this.host.nativeElement.querySelector(`#${s.id}`);
+      for (const id of this.secciones) {
+        const el = this.host.nativeElement.querySelector(`#${id}`);
         if (el) observador.observe(el);
       }
       destroyRef.onDestroy(() => observador.disconnect());
     });
+  }
+
+  protected cambiarIdioma(): void {
+    this.idioma.update((i) => (i === 'es' ? 'en' : 'es'));
   }
 
   protected abrir(fotos: Foto[], i: number): void {

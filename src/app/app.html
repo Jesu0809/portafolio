@@ -1,16 +1,20 @@
+@let t = d();
+@let ui = t.UI;
 <div class="pagina">
   <header class="lateral">
     <div>
-      <h1><a href="#sobre-mi">{{ persona.nombre }}</a></h1>
-      <p class="rol">{{ persona.rol }}</p>
-      <p class="frase">{{ persona.frase }}</p>
+      <button type="button" class="idioma" (click)="cambiarIdioma()" [attr.aria-label]="ui.cambiarAria"
+              [attr.lang]="idioma() === 'es' ? 'en' : 'es'">{{ ui.cambiar }}</button>
+      <h1><a href="#sobre-mi">{{ t.PERSONA.nombre }}</a></h1>
+      <p class="rol">{{ t.PERSONA.rol }}</p>
+      <p class="frase">{{ t.PERSONA.frase }}</p>
 
       <nav class="indice" aria-label="Secciones">
         <ul>
-          @for (s of secciones; track s.id) {
+          @for (s of secciones; track s) {
             <li>
-              <a [href]="'#' + s.id" [class.activo]="activa() === s.id">
-                <span class="raya"></span><span>{{ s.texto }}</span>
+              <a [href]="'#' + s" [class.activo]="activa() === s">
+                <span class="raya"></span><span>{{ ui.secciones[s] }}</span>
               </a>
             </li>
           }
@@ -19,23 +23,23 @@
     </div>
 
     <ul class="contacto">
-      <li><a [href]="'mailto:' + persona.correo">{{ persona.correo }}</a></li>
-      <li><button type="button" (click)="imprimir()">Descargar CV en PDF</button></li>
-      <li class="lugar">{{ persona.ubicacion }}</li>
+      <li><a [href]="'mailto:' + t.PERSONA.correo">{{ t.PERSONA.correo }}</a></li>
+      <li><button type="button" (click)="imprimir()">{{ ui.cv }}</button></li>
+      <li class="lugar">{{ t.PERSONA.ubicacion }}</li>
     </ul>
   </header>
 
   <main>
-    <section id="sobre-mi" aria-label="Sobre mí">
-      <h2 class="titulo-movil">Sobre mí</h2>
-      @for (p of sobreMi; track $index) {
+    <section id="sobre-mi" [attr.aria-label]="ui.secciones['sobre-mi']">
+      <h2 class="titulo-movil">{{ ui.secciones['sobre-mi'] }}</h2>
+      @for (p of t.SOBRE_MI; track $index) {
         <p class="texto">{{ p }}</p>
       }
     </section>
 
-    <section id="experiencia" aria-label="Experiencia">
-      <h2 class="titulo-movil">Experiencia</h2>
-      @for (c of experiencia; track c.cargo) {
+    <section id="experiencia" [attr.aria-label]="ui.secciones['experiencia']">
+      <h2 class="titulo-movil">{{ ui.secciones['experiencia'] }}</h2>
+      @for (c of t.EXPERIENCIA; track c.cargo) {
         <article class="fila">
           <div class="cuando">{{ c.periodo }}</div>
           <div>
@@ -50,22 +54,22 @@
         </article>
       }
       <article class="fila">
-        <div class="cuando">En curso</div>
+        <div class="cuando">{{ ui.enCurso }}</div>
         <div>
-          <h3>Ingeniería de Sistemas <span class="lugar-cargo">· Universidad de Cundinamarca</span></h3>
-          <p class="texto chico">7.º semestre. Proyecto final de Machine Learning: Night Shift.</p>
+          <h3>{{ ui.carrera }} <span class="lugar-cargo">· {{ ui.universidad }}</span></h3>
+          <p class="texto chico">{{ ui.carreraTexto }}</p>
         </div>
       </article>
     </section>
 
-    <section id="proyectos" aria-label="Proyectos">
-      <h2 class="titulo-movil">Proyectos</h2>
-      @for (p of proyectos; track p.nombre) {
+    <section id="proyectos" [attr.aria-label]="ui.secciones['proyectos']">
+      <h2 class="titulo-movil">{{ ui.secciones['proyectos'] }}</h2>
+      @for (p of t.PROYECTOS; track p.nombre) {
         <article class="proyecto">
           <div class="fotos" [class.celular]="p.fotos[0].celular">
             @for (f of p.fotos; track f.src; let i = $index) {
               <button type="button" class="foto" [class.principal]="i === 0" (click)="abrir(p.fotos, i)"
-                      [attr.aria-label]="'Ver foto: ' + f.texto">
+                      [attr.aria-label]="ui.verFoto + f.texto">
                 <img [src]="f.src" [alt]="f.texto" loading="lazy" decoding="async"
                      [class.logo]="!!f.fondo" [style.background]="f.fondo ?? null">
               </button>
@@ -93,7 +97,7 @@
       }
 
       <div class="otros">
-        @for (o of otros; track o.nombre) {
+        @for (o of t.OTROS; track o.nombre) {
           <div>
             <h3>{{ o.nombre }}</h3>
             <p class="texto chico">{{ o.texto }}</p>
@@ -102,10 +106,10 @@
       </div>
     </section>
 
-    <section id="habilidades" aria-label="Habilidades">
-      <h2 class="titulo-movil">Habilidades</h2>
+    <section id="habilidades" [attr.aria-label]="ui.secciones['habilidades']">
+      <h2 class="titulo-movil">{{ ui.secciones['habilidades'] }}</h2>
       <dl class="habilidades">
-        @for (h of habilidades; track h.grupo) {
+        @for (h of t.HABILIDADES; track h.grupo) {
           <dt>{{ h.grupo }}</dt>
           <dd>{{ h.items }}</dd>
         }
@@ -113,8 +117,7 @@
     </section>
 
     <footer>
-      <p>Hecho con Angular y publicado desde mi propio servidor. {{ anio }}.</p>
-      <p class="en">In English: BPO trainer (4 years) and Systems Engineering student from Colombia. I build ASP.NET Core and Blazor apps, Python data and machine-learning projects, and self-hosted Docker servers.</p>
+      <p>{{ ui.pie }} {{ anio }}.</p>
     </footer>
   </main>
 </div>
@@ -129,9 +132,9 @@
       </figcaption>
     </figure>
     @if (v.fotos.length > 1) {
-      <button type="button" class="flecha izq" (click)="$event.stopPropagation(); mover(-1)" aria-label="Foto anterior">‹</button>
-      <button type="button" class="flecha der" (click)="$event.stopPropagation(); mover(1)" aria-label="Foto siguiente">›</button>
+      <button type="button" class="flecha izq" (click)="$event.stopPropagation(); mover(-1)" [attr.aria-label]="ui.anterior">‹</button>
+      <button type="button" class="flecha der" (click)="$event.stopPropagation(); mover(1)" [attr.aria-label]="ui.siguiente">›</button>
     }
-    <button type="button" class="cerrar" (click)="cerrar()" aria-label="Cerrar">Cerrar</button>
+    <button type="button" class="cerrar" (click)="cerrar()" [attr.aria-label]="ui.cerrar">{{ ui.cerrar }}</button>
   </div>
 }
