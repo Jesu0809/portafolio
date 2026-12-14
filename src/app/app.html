@@ -1,0 +1,136 @@
+<div class="pagina">
+  <header class="lateral">
+    <div>
+      <h1><a href="#sobre-mi">{{ persona.nombre }}</a></h1>
+      <p class="rol">{{ persona.rol }}</p>
+      <p class="frase">{{ persona.frase }}</p>
+
+      <nav class="indice" aria-label="Secciones">
+        <ul>
+          @for (s of secciones; track s.id) {
+            <li>
+              <a [href]="'#' + s.id" [class.activo]="activa() === s.id">
+                <span class="raya"></span><span>{{ s.texto }}</span>
+              </a>
+            </li>
+          }
+        </ul>
+      </nav>
+    </div>
+
+    <ul class="contacto">
+      <li><a [href]="'mailto:' + persona.correo">{{ persona.correo }}</a></li>
+      <li><button type="button" (click)="imprimir()">Descargar CV en PDF</button></li>
+      <li class="lugar">{{ persona.ubicacion }}</li>
+    </ul>
+  </header>
+
+  <main>
+    <section id="sobre-mi" aria-label="Sobre mí">
+      <h2 class="titulo-movil">Sobre mí</h2>
+      @for (p of sobreMi; track $index) {
+        <p class="texto">{{ p }}</p>
+      }
+    </section>
+
+    <section id="experiencia" aria-label="Experiencia">
+      <h2 class="titulo-movil">Experiencia</h2>
+      @for (c of experiencia; track c.cargo) {
+        <article class="fila">
+          <div class="cuando">{{ c.periodo }}</div>
+          <div>
+            <h3>{{ c.cargo }} <span class="lugar-cargo">· {{ c.lugar }}</span></h3>
+            <ul class="puntos">
+              @for (p of c.puntos; track $index) {
+                <li>{{ p }}</li>
+              }
+            </ul>
+            <p class="tecnologias">{{ c.habilidades.join(' · ') }}</p>
+          </div>
+        </article>
+      }
+      <article class="fila">
+        <div class="cuando">En curso</div>
+        <div>
+          <h3>Ingeniería de Sistemas <span class="lugar-cargo">· Universidad de Cundinamarca</span></h3>
+          <p class="texto chico">7.º semestre. Proyecto final de Machine Learning: Night Shift.</p>
+        </div>
+      </article>
+    </section>
+
+    <section id="proyectos" aria-label="Proyectos">
+      <h2 class="titulo-movil">Proyectos</h2>
+      @for (p of proyectos; track p.nombre) {
+        <article class="proyecto">
+          <div class="fotos" [class.celular]="p.fotos[0].celular">
+            @for (f of p.fotos; track f.src; let i = $index) {
+              <button type="button" class="foto" [class.principal]="i === 0" (click)="abrir(p.fotos, i)"
+                      [attr.aria-label]="'Ver foto: ' + f.texto">
+                <img [src]="f.src" [alt]="f.texto" loading="lazy" decoding="async">
+              </button>
+            }
+          </div>
+          <div class="info">
+            <p class="tipo">{{ p.tipo }}</p>
+            <h3>{{ p.nombre }}</h3>
+            <p class="texto">{{ p.resumen }}</p>
+            <ul class="puntos">
+              @for (x of p.puntos; track $index) {
+                <li>{{ x }}</li>
+              }
+            </ul>
+            <p class="tecnologias">{{ p.tecnologias.join(' · ') }}</p>
+            @if (p.enlaces.length) {
+              <p class="enlaces">
+                @for (e of p.enlaces; track e.url) {
+                  <a [href]="e.url" target="_blank" rel="noopener">{{ e.texto }} <span aria-hidden="true">↗</span></a>
+                }
+              </p>
+            }
+          </div>
+        </article>
+      }
+
+      <div class="otros">
+        @for (o of otros; track o.nombre) {
+          <div>
+            <h3>{{ o.nombre }}</h3>
+            <p class="texto chico">{{ o.texto }}</p>
+          </div>
+        }
+      </div>
+    </section>
+
+    <section id="habilidades" aria-label="Habilidades">
+      <h2 class="titulo-movil">Habilidades</h2>
+      <dl class="habilidades">
+        @for (h of habilidades; track h.grupo) {
+          <dt>{{ h.grupo }}</dt>
+          <dd>{{ h.items }}</dd>
+        }
+      </dl>
+    </section>
+
+    <footer>
+      <p>Hecho con Angular y publicado desde mi propio servidor. {{ anio }}.</p>
+      <p class="en">In English: BPO trainer (4 years) and Systems Engineering student from Colombia. I build ASP.NET Core and Blazor apps, Python data and machine-learning projects, and self-hosted Docker servers.</p>
+    </footer>
+  </main>
+</div>
+
+@if (visor(); as v) {
+  <div class="visor" role="dialog" aria-modal="true" [attr.aria-label]="v.fotos[v.i].texto" (click)="cerrar()">
+    <figure (click)="$event.stopPropagation()">
+      <img [src]="v.fotos[v.i].src" [alt]="v.fotos[v.i].texto" [class.celular]="v.fotos[v.i].celular">
+      <figcaption>
+        <span>{{ v.fotos[v.i].texto }}</span>
+        <span class="contador">{{ v.i + 1 }} / {{ v.fotos.length }}</span>
+      </figcaption>
+    </figure>
+    @if (v.fotos.length > 1) {
+      <button type="button" class="flecha izq" (click)="$event.stopPropagation(); mover(-1)" aria-label="Foto anterior">‹</button>
+      <button type="button" class="flecha der" (click)="$event.stopPropagation(); mover(1)" aria-label="Foto siguiente">›</button>
+    }
+    <button type="button" class="cerrar" (click)="cerrar()" aria-label="Cerrar">Cerrar</button>
+  </div>
+}
