@@ -15,7 +15,7 @@ cp -r dist/portafolio/browser/. "$DEST"/
 echo "Publicado en el servidor."
 
 PAGES=~/proyectos/jesu0809.github.io
-if [ -d "$PAGES/.git" ] && ssh -o BatchMode=yes -T git@github.com 2>&1 | grep -q "successfully authenticated"; then
+if [ -d "$PAGES/.git" ] && { ssh -o BatchMode=yes -T git@github.com 2>&1 || true; } | grep -q "successfully authenticated"; then
   ng --base-href / --output-path dist-pages
   find "$PAGES" -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
   cp -r dist-pages/browser/. "$PAGES"/
