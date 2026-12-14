@@ -100,7 +100,9 @@ export const PROYECTOS: Proyecto[] = [
       { src: 'img/ns-replay.jpg', texto: 'Repetición: cómo te cazó y qué decidió su red neuronal' },
     ],
     enlaces: [
-      { texto: 'Jugar en el navegador (versión ligera)', url: 'juego/' },
+      { texto: 'Jugar en el navegador', url: 'juego/' },
+      { texto: 'Descargar para Windows (530 MB)', url: 'descargas/NightShift-Windows.zip' },
+      { texto: 'Descargar para Mac (540 MB; la primera vez: clic derecho › Abrir)', url: 'descargas/NightShift-Mac.zip' },
       { texto: 'Informe final (PDF)', url: 'files/night-shift-informe.pdf' },
     ],
   },

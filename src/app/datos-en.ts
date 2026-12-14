@@ -69,7 +69,9 @@ export const PROYECTOS: Proyecto[] = [
       { src: 'img/ns-replay.jpg', texto: 'Replay: how it caught you and what its neural network decided' },
     ],
     enlaces: [
-      { texto: 'Play in the browser (light version)', url: 'juego/' },
+      { texto: 'Play in the browser', url: 'juego/' },
+      { texto: 'Download for Windows (530 MB)', url: 'descargas/NightShift-Windows.zip' },
+      { texto: 'Download for Mac (540 MB; first time: right-click › Open)', url: 'descargas/NightShift-Mac.zip' },
       { texto: 'Final report (PDF, Spanish)', url: 'files/night-shift-informe.pdf' },
     ],
   },
